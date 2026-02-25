@@ -154,6 +154,7 @@ export const AnalysisProvider = ({ children }) => {
             inferenceTime: result.inferenceTime ?? null,
             explainabilitySource: result.explainabilitySource || null,
             generatedAt: result.generatedAt || new Date().toISOString(),
+            implementationPlan: result.implementationPlan || null,
             ...formData
         };
         setHistory(prev => [newEntry, ...prev]);

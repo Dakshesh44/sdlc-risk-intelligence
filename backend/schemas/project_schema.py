@@ -4,6 +4,10 @@ from typing import Literal
 
 class ProjectInput(BaseModel):
 
+    # 🟢 CONTEXT INPUTS
+    project_name: str = Field(default="Untitled Project", min_length=1, max_length=120)
+    project_description: str = Field(default="", max_length=4000)
+
     # 🟢 NUMERIC INPUTS
     project_budget: float = Field(..., gt=0)
     project_duration_months: int = Field(..., ge=1, le=60)

@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from ml.model_loader import load_model
 from backend.routes.feedback import router as feedback_router
+from backend.routes.implementation_plan import router as implementation_plan_router
 from backend.routes.model_status import router as model_status_router
 from backend.routes.predict import router as predict_router
 
@@ -30,6 +31,7 @@ app.add_middleware(
 )
 
 app.include_router(predict_router)
+app.include_router(implementation_plan_router)
 app.include_router(feedback_router)
 app.include_router(model_status_router)
 

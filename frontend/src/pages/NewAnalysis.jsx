@@ -104,7 +104,33 @@ const NewAnalysis = ({ onAnalyze }) => {
             };
 
             const result = await AnalysisService.analyzeProject(payload);
-            addAnalysis(payload, result);
+            let implementationPlan = null;
+
+            try {
+                implementationPlan = await AnalysisService.generateImplementationPlan(payload, result.model);
+            } catch (_planError) {
+                implementationPlan = {
+                    projectName: payload.projectName,
+                    recommendedModel: result.model,
+                    planningSource: 'unavailable',
+                    summary: 'Implementation planning service is currently unavailable.',
+                    planScope: '',
+                    executionMode: result.model,
+                    phases: [],
+                    milestones: [],
+                    teamAllocation: {},
+                    integrationStrategy: {},
+                    governance: {},
+                    communicationPlan: {},
+                    riskControls: [],
+                    assumptions: [],
+                };
+            }
+
+            addAnalysis(payload, {
+                ...result,
+                implementationPlan,
+            });
             onAnalyze();
         } catch (err) {
             setGlobalError(err.message || 'An error occurred during analysis.');

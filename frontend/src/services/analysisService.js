@@ -1,5 +1,6 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const API_ANALYZE_PATH = import.meta.env.VITE_API_ANALYZE_PATH || "/predict";
+const API_PLAN_PATH = import.meta.env.VITE_API_PLAN_PATH || "/implementation-plan";
 const API_PAYLOAD_STYLE = (import.meta.env.VITE_API_PAYLOAD_STYLE || "snake").toLowerCase();
 
 const toNumber = (value, fallback = 0) => {
@@ -157,6 +158,59 @@ const normalizeResponse = (raw) => {
   };
 };
 
+const normalizeImplementationPlan = (raw) => {
+  const toTextList = (value) => {
+    if (Array.isArray(value)) {
+      return value.map((item) => String(item));
+    }
+    if (value === null || value === undefined || value === "") {
+      return [];
+    }
+    return [String(value)];
+  };
+
+  const phases = Array.isArray(raw.phases)
+    ? raw.phases.map((phase, index) => ({
+      phaseNumber: toNumber(phase.phase_number ?? phase.phaseNumber, index + 1),
+      phaseName: phase.phase_name || phase.phaseName || phase.name || phase.phase || `Phase ${index + 1}`,
+      phase: phase.phase || `Phase ${toNumber(phase.phase_number ?? phase.phaseNumber, index + 1)}: ${phase.phase_name || phase.phaseName || phase.name || "Execution Stage"}`,
+      startWeek: toNumber(phase.start_week ?? phase.startWeek, 1),
+      endWeek: toNumber(phase.end_week ?? phase.endWeek, 1),
+      durationWeeks: toNumber(phase.duration_weeks ?? phase.durationWeeks, 1),
+      objectives: toTextList(phase.objectives),
+      workItems: toTextList(phase.work_items ?? phase.workItems ?? phase.tasks),
+      deliverables: toTextList(phase.deliverables),
+      qualityGates: toTextList(phase.quality_gates ?? phase.qualityGates),
+      exitCriteria: toTextList(phase.exit_criteria ?? phase.exitCriteria),
+      owners: toTextList(phase.owners),
+      dependencies: toTextList(phase.dependencies),
+      integrationFocus: toTextList(phase.integration_focus ?? phase.integrationFocus),
+    }))
+    : [];
+
+  const milestones = Array.isArray(raw.milestones) ? raw.milestones.map((item) => String(item)) : [];
+  const riskControls = Array.isArray(raw.risk_controls || raw.riskControls)
+    ? (raw.risk_controls || raw.riskControls).map((item) => String(item))
+    : [];
+
+  return {
+    projectName: raw.project_name || raw.projectName || "",
+    recommendedModel: raw.recommended_model || raw.recommendedModel || "",
+    planningSource: raw.planning_source || raw.planningSource || "unknown",
+    summary: raw.summary || "",
+    planScope: raw.plan_scope || raw.planScope || "",
+    executionMode: raw.execution_mode || raw.executionMode || "",
+    phases,
+    milestones,
+    teamAllocation: raw.team_allocation || raw.teamAllocation || {},
+    integrationStrategy: raw.integration_strategy || raw.integrationStrategy || {},
+    governance: raw.governance || {},
+    communicationPlan: raw.communication_plan || raw.communicationPlan || {},
+    riskControls,
+    assumptions: Array.isArray(raw.assumptions) ? raw.assumptions.map((item) => String(item)) : [],
+  };
+};
+
 const parseErrorMessage = async (response) => {
   try {
     const data = await response.json();
@@ -200,6 +254,29 @@ export const AnalysisService = {
       throw new Error(await parseErrorMessage(response));
     }
     return response.json();
+  },
+  async generateImplementationPlan(data, recommendedModel) {
+    if (!API_BASE_URL) {
+      throw new Error("Implementation planning failed: Backend is not configured. (VITE_API_URL missing)");
+    }
+
+    const payload = {
+      ...createRequestPayload(data),
+      recommended_model: recommendedModel,
+    };
+
+    const response = await fetch(`${API_BASE_URL}${API_PLAN_PATH}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(await parseErrorMessage(response));
+    }
+
+    const raw = await response.json();
+    return normalizeImplementationPlan(raw);
   },
   async submitFeedback(data) {
     const response = await fetch(`${API_BASE_URL}/feedback`, {

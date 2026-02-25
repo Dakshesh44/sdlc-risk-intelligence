@@ -72,6 +72,15 @@ const Results = () => {
     ];
 
     const COLORS = ['#4F46E5', '#1e1b4b'];
+    const implementationPlan = currentResult.implementationPlan || null;
+    const planPhases = implementationPlan?.phases || [];
+    const planMilestones = implementationPlan?.milestones || [];
+    const planRisks = implementationPlan?.riskControls || [];
+    const planAssumptions = implementationPlan?.assumptions || [];
+    const teamAllocation = implementationPlan?.teamAllocation || {};
+    const integrationStrategy = implementationPlan?.integrationStrategy || {};
+    const governance = implementationPlan?.governance || {};
+    const communicationPlan = implementationPlan?.communicationPlan || {};
 
     const handleExport = async () => {
         try {
@@ -174,6 +183,50 @@ const Results = () => {
                 });
             } else {
                 addParagraph('No alternative method data was available to compare against the selected recommendation.', 10);
+            }
+
+            addHeading('Implementation Plan');
+            if (implementationPlan) {
+                addParagraph(
+                    implementationPlan.summary ||
+                    'A structured implementation plan was generated for this recommendation.',
+                    10
+                );
+
+                if (planPhases.length) {
+                    planPhases.forEach((phase, index) => {
+                        addParagraph(
+                            `Phase ${phase.phaseNumber || index + 1}: ${phase.phaseName || phase.phase} `
+                            + `(Week ${phase.startWeek || '?'}-${phase.endWeek || '?'}, `
+                            + `${phase.durationWeeks} week${phase.durationWeeks === 1 ? '' : 's'})`,
+                            10
+                        );
+                        if (phase.objectives?.length) {
+                            addParagraph(`Objectives: ${phase.objectives.join(' | ')}`, 9);
+                        }
+                        if (phase.workItems?.length) {
+                            addParagraph(`Work Items: ${phase.workItems.join(' | ')}`, 9);
+                        }
+                        if (phase.deliverables?.length) {
+                            addParagraph(`Deliverables: ${phase.deliverables.join(' | ')}`, 9);
+                        }
+                        if (phase.qualityGates?.length) {
+                            addParagraph(`Quality Gates: ${phase.qualityGates.join(' | ')}`, 9);
+                        }
+                        if (phase.exitCriteria?.length) {
+                            addParagraph(`Exit Criteria: ${phase.exitCriteria.join(' | ')}`, 9);
+                        }
+                    });
+                }
+
+                if (planMilestones.length) {
+                    addParagraph(`Milestones: ${planMilestones.join(' | ')}`, 9);
+                }
+                if (planRisks.length) {
+                    addParagraph(`Risk Controls: ${planRisks.join(' | ')}`, 9);
+                }
+            } else {
+                addParagraph('No implementation plan data was available for this analysis.', 10);
             }
 
             addHeading('Inference Transparency');
@@ -367,6 +420,210 @@ const Results = () => {
                             </div>
                         )}
                     </div>
+                </Card>
+
+                <Card title="Implementation Plan" subtitle="Phase-by-phase delivery blueprint" className="lg:col-span-3">
+                    {!implementationPlan && (
+                        <div className="p-4 rounded-xl bg-accent/30 border border-border">
+                            <p className="text-sm text-muted-foreground">
+                                No implementation plan is available for this result.
+                            </p>
+                        </div>
+                    )}
+
+                    {implementationPlan && (
+                        <div className="space-y-6">
+                            <div className="p-4 rounded-xl bg-accent/30 border border-border">
+                                <p className="text-sm leading-relaxed text-muted-foreground">
+                                    {implementationPlan.summary || 'A structured implementation plan was generated.'}
+                                </p>
+                                {implementationPlan.planScope && (
+                                    <p className="text-xs text-muted-foreground mt-2">
+                                        Scope: {implementationPlan.planScope}
+                                    </p>
+                                )}
+                                <p className="text-xs uppercase tracking-wider text-muted-foreground mt-3">
+                                    Source: {implementationPlan.planningSource || 'unknown'} | Model: {implementationPlan.recommendedModel || currentResult.model} | Mode: {implementationPlan.executionMode || currentResult.model}
+                                </p>
+                            </div>
+
+                            <div className="space-y-4">
+                                {planPhases.map((phase, index) => (
+                                    <div key={`${phase.phase}-${index}`} className="p-4 rounded-xl bg-accent/20 border border-border space-y-4">
+                                        <div className="flex items-center justify-between gap-3">
+                                            <p className="font-semibold text-sm">
+                                                Phase {phase.phaseNumber || index + 1}: {phase.phaseName || phase.phase}
+                                            </p>
+                                            <span className="text-[10px] uppercase tracking-wider px-2 py-1 rounded-full bg-primary/10 text-primary">
+                                                Week {phase.startWeek || '?'}-{phase.endWeek || '?'} ({phase.durationWeeks}w)
+                                            </span>
+                                        </div>
+
+                                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                            <div>
+                                                <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Objectives</p>
+                                                <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                                    {phase.objectives?.slice(0, 6).map((item, itemIndex) => (
+                                                        <li key={itemIndex}>{item}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+
+                                            <div>
+                                                <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Work Items</p>
+                                                <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                                    {phase.workItems?.slice(0, 6).map((item, itemIndex) => (
+                                                        <li key={itemIndex}>{item}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                                            <div>
+                                                <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Deliverables</p>
+                                                <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                                    {phase.deliverables?.slice(0, 5).map((item, itemIndex) => (
+                                                        <li key={itemIndex}>{item}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                            <div>
+                                                <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Quality Gates</p>
+                                                <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                                    {phase.qualityGates?.slice(0, 5).map((item, itemIndex) => (
+                                                        <li key={itemIndex}>{item}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                            <div>
+                                                <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Exit Criteria</p>
+                                                <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                                    {phase.exitCriteria?.slice(0, 5).map((item, itemIndex) => (
+                                                        <li key={itemIndex}>{item}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                            <div>
+                                                <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Owners and Dependencies</p>
+                                                <p className="text-sm text-muted-foreground">
+                                                    Owners: {(phase.owners && phase.owners.length > 0) ? phase.owners.join(', ') : 'N/A'}
+                                                </p>
+                                                <p className="text-sm text-muted-foreground mt-1">
+                                                    Dependencies: {(phase.dependencies && phase.dependencies.length > 0) ? phase.dependencies.join(', ') : 'None'}
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Integration Focus</p>
+                                                <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                                    {phase.integrationFocus?.slice(0, 5).map((item, itemIndex) => (
+                                                        <li key={itemIndex}>{item}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <div className="p-4 rounded-xl bg-accent/30 border border-border">
+                                    <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Key Milestones</p>
+                                    <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                        {planMilestones.length > 0 && planMilestones.map((item, index) => (
+                                            <li key={index}>{item}</li>
+                                        ))}
+                                        {planMilestones.length === 0 && (
+                                            <li>No milestone details available.</li>
+                                        )}
+                                    </ul>
+                                </div>
+
+                                <div className="p-4 rounded-xl bg-accent/30 border border-border space-y-3 text-sm">
+                                    <div>
+                                        <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Team Allocation</p>
+                                        <p className="text-muted-foreground">
+                                            Eng: {teamAllocation.engineering ?? 'N/A'} | QA: {teamAllocation.qa ?? 'N/A'} | DevOps: {teamAllocation.devops ?? 'N/A'} | Product: {teamAllocation.product ?? 'N/A'}
+                                        </p>
+                                        {teamAllocation.notes && (
+                                            <p className="text-muted-foreground mt-1">{teamAllocation.notes}</p>
+                                        )}
+                                    </div>
+                                    <div>
+                                        <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Integration Strategy</p>
+                                        <p className="text-muted-foreground">
+                                            {integrationStrategy.approach || 'No integration strategy provided.'}
+                                        </p>
+                                        {integrationStrategy.sequence?.length > 0 && (
+                                            <p className="text-muted-foreground mt-1">
+                                                Sequence: {integrationStrategy.sequence.join(' | ')}
+                                            </p>
+                                        )}
+                                        {integrationStrategy.test_gates?.length > 0 && (
+                                            <p className="text-muted-foreground mt-1">
+                                                Gates: {integrationStrategy.test_gates.join(' | ')}
+                                            </p>
+                                        )}
+                                    </div>
+                                    <div>
+                                        <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Governance Cadence</p>
+                                        <p className="text-muted-foreground">
+                                            {governance.cadence || 'No governance cadence provided.'}
+                                        </p>
+                                        {governance.decision_forum && (
+                                            <p className="text-muted-foreground mt-1">
+                                                Decision Forum: {governance.decision_forum}
+                                            </p>
+                                        )}
+                                        {governance.tracking_metrics?.length > 0 && (
+                                            <p className="text-muted-foreground mt-1">
+                                                Metrics: {governance.tracking_metrics.join(' | ')}
+                                            </p>
+                                        )}
+                                    </div>
+                                    <div>
+                                        <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Communication Plan</p>
+                                        <p className="text-muted-foreground">
+                                            {communicationPlan.status_channel || 'No communication plan provided.'}
+                                        </p>
+                                        {(communicationPlan.steering_cadence || communicationPlan.reporting_format) && (
+                                            <p className="text-muted-foreground mt-1">
+                                                {communicationPlan.steering_cadence ? `Steering: ${communicationPlan.steering_cadence}` : ''}
+                                                {communicationPlan.steering_cadence && communicationPlan.reporting_format ? ' | ' : ''}
+                                                {communicationPlan.reporting_format ? `Format: ${communicationPlan.reporting_format}` : ''}
+                                            </p>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="p-4 rounded-xl bg-accent/30 border border-border">
+                                <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Risk Controls</p>
+                                <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                    {planRisks.length > 0 && planRisks.map((item, index) => (
+                                        <li key={index}>{item}</li>
+                                    ))}
+                                    {planRisks.length === 0 && (
+                                        <li>No risk controls provided.</li>
+                                    )}
+                                </ul>
+                            </div>
+                            <div className="p-4 rounded-xl bg-accent/30 border border-border">
+                                <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Assumptions</p>
+                                <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                    {planAssumptions.length > 0 && planAssumptions.map((item, index) => (
+                                        <li key={index}>{item}</li>
+                                    ))}
+                                    {planAssumptions.length === 0 && (
+                                        <li>No assumptions provided.</li>
+                                    )}
+                                </ul>
+                            </div>
+                        </div>
+                    )}
                 </Card>
 
                 <Card title="Inference Transparency" subtitle="Runtime and explainability metadata" className="lg:col-span-3">
