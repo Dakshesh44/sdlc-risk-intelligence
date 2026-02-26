@@ -22,13 +22,38 @@ function AppContent() {
 
     useEffect(() => {
         let mounted = true;
-        AnalysisService.getModelStatus()
-            .then((data) => {
-                if (mounted) setModelHealth({ loading: false, ...data });
-            })
-            .catch(() => {
-                if (mounted) setModelHealth({ loading: false, ml_model_loaded: false, error: 'unreachable' });
-            });
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        const loadModelStatus = async () => {
+            const retryDelays = [0, 4000, 8000, 12000];
+            let lastError = null;
+
+            for (let attempt = 0; attempt < retryDelays.length; attempt += 1) {
+                if (retryDelays[attempt] > 0) {
+                    await wait(retryDelays[attempt]);
+                }
+
+                try {
+                    const data = await AnalysisService.getModelStatus();
+                    if (mounted) {
+                        setModelHealth({ loading: false, ...data });
+                    }
+                    return;
+                } catch (error) {
+                    lastError = error;
+                }
+            }
+
+            if (mounted) {
+                setModelHealth({
+                    loading: false,
+                    ml_model_loaded: false,
+                    error: lastError?.message || 'unreachable',
+                });
+            }
+        };
+
+        loadModelStatus();
         return () => {
             mounted = false;
         };
