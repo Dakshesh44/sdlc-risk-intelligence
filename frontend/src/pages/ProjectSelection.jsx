@@ -117,7 +117,7 @@ const ProjectSelection = () => {
                                 HelixRisk | AI SDLC Control Plane
                             </h3>
                             <p className="text-[13px] text-muted-foreground/80 leading-[1.6] max-w-3xl pl-10 pr-4">
-                                Guide a project from requirements to operations with clear phase ownership and human approval gates. Existing risk intelligence and implementation planning help teams prepare decisions; AI suggestions remain reviewable and teams stay in control.
+                                Guide a project from requirements to operations with clear phase ownership and human approval gates. HelixRisk delivery analysis and implementation planning help teams prepare decisions; AI suggestions remain reviewable and teams stay in control.
                             </p>
                         </div>
 

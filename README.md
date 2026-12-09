@@ -9,7 +9,7 @@ A full-stack prototype for governing software delivery with AI assistance. It ke
 - **Issues and feature requests:** [GitHub Issues](https://github.com/Dakshesh44/sdlc-risk-intelligence/issues)
 - **API reference (when running locally):** [FastAPI docs](http://127.0.0.1:8000/docs)
 
-The live demo showcases the current risk analysis experience. The lifecycle workspace is available when running this repository locally and stores phase notes and approvals in the browser.
+The live demo showcases HelixRisk's current delivery risk analysis experience. The lifecycle workspace is available when running this repository locally and stores phase notes and approvals in the browser.
 
 > **Project status:** This is an educational decision-support prototype. Treat its scores as exploratory guidance, not calibrated real-world probabilities or a substitute for project review.
 
@@ -25,7 +25,7 @@ The live demo showcases the current risk analysis experience. The lifecycle work
 
 ## Product direction and control model
 
-HelixRisk is evolving from a risk analyzer into an AI assisted software development control plane. The intended flow is requirements capture → architecture review → risk and planning → development → verification → release → operations feedback. AI outputs are decision support: a person reviews plans and approves each phase gate. The current prototype stores lifecycle notes and approvals in the browser; it does not generate or modify application code, enforce organization permissions, run CI/CD, or deploy software. Current AI backed capabilities are risk scoring/recommendations and optional implementation-plan generation.
+HelixRisk is evolving into an AI assisted software development control plane. The intended flow is requirements capture → architecture review → delivery risk analysis and planning → development → verification → release → operations feedback. AI outputs are decision support: a person reviews plans and approves each phase gate. The current prototype stores lifecycle notes and approvals in the browser; it does not generate or modify application code, enforce organization permissions, run CI/CD, or deploy software. Current AI backed capabilities are delivery risk scoring/recommendations and optional implementation-plan generation.
 
 ## Run locally
 
