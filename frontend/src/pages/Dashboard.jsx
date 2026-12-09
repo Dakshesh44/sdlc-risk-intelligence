@@ -87,8 +87,8 @@ const Dashboard = ({ onOpenResults }) => {
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex justify-between items-center">
                 <div>
-                    <h2 className="text-3xl font-bold tracking-tight">System Overview</h2>
-                    <p className="text-muted-foreground mt-1">Welcome back. Here is what's happening with your SDLC analyses.</p>
+                    <h2 className="text-3xl font-bold tracking-tight">Delivery Control Center</h2>
+                    <p className="text-muted-foreground mt-1">Track project risk decisions and move delivery through clear, human reviewed lifecycle gates.</p>
                 </div>
                 <div className="flex gap-2">
                     <Button

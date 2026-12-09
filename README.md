@@ -1,8 +1,15 @@
-# SDLC Risk Intelligence
+# HelixRisk — AI SDLC Control Plane
 
-A full-stack decision-support prototype for exploring software project risk. Enter a project's scale, schedule, team, and delivery conditions to review risk scores, a suggested lifecycle approach, and a phased plan.
+A full-stack prototype for governing software delivery with AI assistance. It keeps the existing project risk analysis and phased planning capabilities, and introduces a project lifecycle workspace spanning requirements, architecture, planning, development, verification, release, and operations. Each phase has a visible human approval gate and project notes.
 
-[Open the live demo](https://helixrisk.vercel.app)
+## Project links
+
+- **Live demo:** [helixrisk.vercel.app](https://helixrisk.vercel.app)
+- **Source code:** [GitHub repository](https://github.com/Dakshesh44/sdlc-risk-intelligence)
+- **Issues and feature requests:** [GitHub Issues](https://github.com/Dakshesh44/sdlc-risk-intelligence/issues)
+- **API reference (when running locally):** [FastAPI docs](http://127.0.0.1:8000/docs)
+
+The live demo showcases the current risk analysis experience. The lifecycle workspace is available when running this repository locally and stores phase notes and approvals in the browser.
 
 > **Project status:** This is an educational decision-support prototype. Treat its scores as exploratory guidance, not calibrated real-world probabilities or a substitute for project review.
 
@@ -14,6 +21,11 @@ A full-stack decision-support prototype for exploring software project risk. Ent
 - Uses baseline weighted scoring if the bundled model cannot produce a prediction.
 - Generates a phased implementation plan, with a local template fallback when the optional external planner is not configured.
 - Provides a React dashboard backed by a FastAPI service.
+- Provides a local lifecycle workspace with phase notes and explicit human approval checkpoints.
+
+## Product direction and control model
+
+HelixRisk is evolving from a risk analyzer into an AI assisted software development control plane. The intended flow is requirements capture → architecture review → risk and planning → development → verification → release → operations feedback. AI outputs are decision support: a person reviews plans and approves each phase gate. The current prototype stores lifecycle notes and approvals in the browser; it does not generate or modify application code, enforce organization permissions, run CI/CD, or deploy software. Current AI backed capabilities are risk scoring/recommendations and optional implementation-plan generation.
 
 ## Run locally
 
@@ -40,7 +52,7 @@ python -m pip install -r requirements.txt
 python -m uvicorn backend.main:app --reload --port 8000
 ```
 
-The API docs are at <http://127.0.0.1:8000/docs>.
+The API docs are at <http://127.0.0.1:8000/docs> when the local API is running.
 
 ### 2. Start the web app
 

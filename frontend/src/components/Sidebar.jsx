@@ -7,7 +7,8 @@ import {
     Settings,
     Cpu,
     ChevronRight,
-    X
+    X,
+    Workflow
 } from 'lucide-react';
 
 const SUPPORT_EMAIL = import.meta.env.VITE_SUPPORT_EMAIL || 'support@helixrisk.ai';
@@ -15,6 +16,7 @@ const SUPPORT_EMAIL = import.meta.env.VITE_SUPPORT_EMAIL || 'support@helixrisk.a
 const Sidebar = ({ activeTab, setActiveTab, isOpen, onClose }) => {
     const menuItems = [
         { name: 'Home', icon: <Home size={20} /> },
+        { name: 'Lifecycle', icon: <Workflow size={20} /> },
         { name: 'New Analysis', icon: <PlusCircle size={20} /> },
         { name: 'Results Dashboard', icon: <BarChart2 size={20} /> },
         { name: 'History', icon: <History size={20} /> },
@@ -43,7 +45,7 @@ const Sidebar = ({ activeTab, setActiveTab, isOpen, onClose }) => {
                         </div>
                         <div>
                             <h1 className="text-xl font-bold tracking-tight">HelixRisk</h1>
-                            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold opacity-60">SDLC Engine</p>
+                            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold opacity-60">AI SDLC Control</p>
                         </div>
                     </div>
                     <button

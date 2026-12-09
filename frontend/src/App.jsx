@@ -8,6 +8,7 @@ import History from './pages/History';
 import Settings from './pages/Settings';
 import Login from './pages/Login';
 import ProjectSelection from './pages/ProjectSelection';
+import Lifecycle from './pages/Lifecycle';
 import { ThemeProvider } from './context/ThemeContext';
 import { AnalysisProvider, useAnalysis } from './context/AnalysisContext';
 import MouseGlow from './components/MouseGlow';
@@ -71,6 +72,7 @@ function AppContent() {
     const renderContent = () => {
         switch (activeTab) {
             case 'Home': return <Dashboard onOpenResults={() => setActiveTab('Results Dashboard')} />;
+            case 'Lifecycle': return <Lifecycle />;
             case 'New Analysis': return <NewAnalysis onAnalyze={() => setActiveTab('Results Dashboard')} />;
             case 'Results Dashboard': return <Results />;
             case 'History': return <History onOpenResults={() => setActiveTab('Results Dashboard')} />;

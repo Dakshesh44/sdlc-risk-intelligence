@@ -114,10 +114,10 @@ const ProjectSelection = () => {
                                 <div className="w-7 h-7 rounded-sm flex items-center justify-center">
                                     <Brain className="text-[#5B55F6]" size={22} strokeWidth={2.5} />
                                 </div>
-                                HelixRisk V3 Capability Overview
+                                HelixRisk | AI SDLC Control Plane
                             </h3>
                             <p className="text-[13px] text-muted-foreground/80 leading-[1.6] max-w-3xl pl-10 pr-4">
-                                Our AI-driven analysis engine evaluates 16 diverse programmatic vectors—ranging from team experience and requirement stability to risk tolerance and integration complexity—to recommend the ideal Software Development Life Cycle (SDLC) model for your specific constraints.
+                                Guide a project from requirements to operations with clear phase ownership and human approval gates. Existing risk intelligence and implementation planning help teams prepare decisions; AI suggestions remain reviewable and teams stay in control.
                             </p>
                         </div>
 
